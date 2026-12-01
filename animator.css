@@ -1,4 +1,5 @@
 /* All styling for the Animator app. The .gleam files only attach class names. */
+
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap');
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -149,23 +150,30 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   container-type: size;
 }
 
-/* The interpreter's List(Path) (or its error), shown as text before the
-   animation pane is built. */
+/* Error / debug text must NOT participate in flex layout, or it steals space
+   from the canvas and the built-in animation looks "gone". */
 .output {
-  align-self: stretch;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  left: auto;
+  max-width: 45%;
   margin: 0;
-  padding: 16px;
+  padding: 10px 12px;
   overflow: auto;
+  max-height: 30%;
+  z-index: 6;
+  pointer-events: none;
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: 13px;
   line-height: 1.5;
   color: #cfe3ff;
   white-space: pre-wrap;
   word-break: break-word;
+  background: rgba(10, 10, 20, 0.72);
+  border-radius: 8px;
 }
-/* Leave room for the reveal button, which only overlays this pane while the
-   code column is hidden. */
-.app.code-hidden .output { padding-top: 48px; }
+.app.code-hidden .output { top: 48px; }
 
 /* Button that reveals the code column again when it is hidden. */
 .reveal-code {
@@ -180,15 +188,8 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 .canvas {
   width: min(100cqw, 100cqh);
   height: min(100cqw, 100cqh);
+  flex-shrink: 0;
 }
-
-
-
-
-
-
-
-
 
 .error-popup {
   position: absolute;
@@ -215,31 +216,92 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   cursor: pointer;
 }
 
+.controls-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.controls-title {
+  color: #5a3a44;
+  font-family: "Fredoka", cursive;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.hide-controls {
+  flex-shrink: 0;
+}
+
+.reveal-controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+}
+
 .controls {
   background: #ffe4ec;
-  padding: 16px;
+  padding: 12px;
   border-radius: 14px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 8px;
+  align-items: stretch;
   font-family: "Fredoka", cursive;
   position: absolute;
-  bottom: 12px;
-  left: 12px;
+  top: 12px;
   right: 12px;
+  bottom: 12px;
+  left: auto;
+  width: min(260px, 42%);
   z-index: 5;
-  max-height: 40%;
+  max-height: none;
+  overflow-x: hidden;
   overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.controls > * {
+  max-width: 100%;
+}
+
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: stretch;
+  color: #5a3a44;
+  font-size: 13px;
+}
+
+.controls input[type="range"] {
+  width: 100%;
+}
+
+.controls input[type="color"] {
+  width: 100%;
+  height: 36px;
+  padding: 0;
+  border: 2px solid #ffb6c1;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.controls select {
+  width: 100%;
 }
 
 .controls button {
   font-family: "Fredoka", cursive;
-  padding: 12px 18px;
-  font-size: 15px;
-  margin: 4px;
-  border-radius: 12px;
-  border: 3px solid #ffb6c1;
+  padding: 8px 12px;
+  font-size: 14px;
+  margin: 0;
+  border-radius: 10px;
+  border: 2px solid #ffb6c1;
   background: #fff;
   cursor: pointer;
   box-shadow: 2px 2px 0 #ffb6c1;
